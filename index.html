@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/jszip.min.js"></script>
+<script defer src="script.js"></script>
+<script defer src="projects.js"></script>
+</head>
+<body>
+<header>
+
+  <button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+  <div id="grid">Grid <button>Off</button><button>Low</button><button>Mid</button><button>Dense</button></div>
+  <span class="resolution">2160 × 2700 px</span>
+  <button id="full" aria-label="Fullscreen preview" title="Fullscreen preview"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<main>
+  <nav hidden><button id="all">Select all</button><button id="none">Deselect all</button><div id="list"></div></nav>
+  <article>
+    <div id="stage">
+      <canvas width="1080" height="1350" aria-label="Photo editor"></canvas>
+      <div id="rotationUI" hidden>
+        <span id="stem"></span>
+        <button id="spin" aria-label="Rotate photo" title="Drag to rotate · Hold Shift for 15° steps" aria-describedby="angle" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
+        </button>
+        <span id="degrees" hidden></span>
+      </div>
+      <button id="drop"><svg viewBox="0 0 24 24"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M3 18l6-6 4 4 3-3 4 4M19 2v7m-3.5-3.5h7"/><circle cx="9" cy="8" r="1"/></svg>Drop photos here<small>or click to browse</small></button>
+    </div>
+  </article>
+  <footer></footer>
+  <button id="exit" hidden>Exit preview ×</button>
+</main>
+<aside>
+<section><h2>Choose template</h2><div id="brands"></div><div id="notice"></div></section>
+<section><h2>Add photos <small id="count"></small></h2>
+<input type="file" hidden multiple accept=".jpg,.jpeg,.webp,.png">
+<div class="row"><button id="upload">＋ Upload</button><button id="replace">Replace</button><button id="remove">Remove</button></div>
+<div class="row"><small>JPG, PNG, WebP</small><button id="clear">Clear all</button></div>
+</section>
+<section><h2>Adjust photo</h2>
+<fieldset>
+<div class="row"><label for="zoom">Zoom</label><button id="minus">−</button><input id="zoom" type="number" min="1" max="800">%<button id="plus">+</button></div>
+<input type="range" aria-label="Zoom" min="1" max="800" id="scale">
+<div class="row"><label for="angle">Rotation</label><input id="angle" type="number" step="0.1">°</div>
+<input type="range" aria-label="Rotation" min="-180" max="180" step="0.1" id="rotate">
+<div class="row"><button id="left90" aria-label="Rotate left 90 degrees">↶ 90°</button><button id="turn" aria-label="Rotate right 90 degrees">↷ 90°</button></div>
+<div class="row"><button id="reset">Reset photo</button></div>
+</fieldset><small id="warning"></small>
+</section>
+<section><h2>Export</h2>
+<select aria-label="Photos to export"><option>Current photo</option><option selected>Selected photos</option><option>All photos</option></select>
+<button id="save"></button>
+<small>JPEG · 95% quality · Multiple files as ZIP</small>
+</section>
+<section><h2>Saved Projects</h2>
+<button id="manageProjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10H3zM3 10h18"/></svg>Save &amp; Manage Projects</button>
+<small>Projects are saved on this browser and device only.</small>
+<small id="draftStatus" role="status"></small>
+</section>
+</aside>
+<dialog id="projects" aria-labelledby="projectsTitle">
+  <div class="row"><h3 id="projectsTitle">Saved Projects</h3><button id="closeProjects" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+  <form id="projectForm">
+    <div class="row"><label for="projectName">Project name</label><small id="projectCount"></small></div>
+    <div class="row"><input id="projectName" required maxlength="100" autocomplete="off" placeholder="Enter a project name"><button id="saveProject">Save</button></div>
+  </form>
+  <input id="projectSearch" type="search" aria-label="Search projects" placeholder="Search projects">
+  <small id="projectStatus" role="status"></small>
+  <div id="projectList"></div>
+  <small id="storageUsage"></small>
+  <small>Projects are saved on this browser and device only.</small>
+</dialog>
+<dialog id="recovery" aria-labelledby="recoverTitle">
+  <h3 id="recoverTitle">Continue your previous project?</h3>
+  <small id="recoveryStatus" role="status"></small>
+  <div class="row"><button id="resumeDraft">Continue editing</button><button id="discardDraft">Start new project</button></div>
+</dialog>
+<output hidden></output>
+</body></html>
